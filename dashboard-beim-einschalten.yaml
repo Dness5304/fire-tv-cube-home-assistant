@@ -1,0 +1,35 @@
+alias: "Fire TV: Dashboard beim Einschalten öffnen"
+triggers:
+  - trigger: state
+    entity_id: media_player.mein_fernseher
+    from: "off"
+    to: "on"
+conditions: []
+actions:
+  - wait_template: "{{ state_attr('media_player.mein_fire_tv', 'app_id') == 'com.amazon.tv.launcher' }}"
+    timeout: "00:01:30"
+    continue_on_timeout: false
+  - delay: "00:00:05"
+  - action: androidtv.adb_command
+    target:
+      entity_id: media_player.mein_fire_tv
+    data:
+      command: "monkey -p io.homeassistant.companion.android.minimal -c android.intent.category.LEANBACK_LAUNCHER 1"
+  - delay: "00:00:10"
+  # Zweiter Versuch, falls der Startbildschirm sich davorschiebt
+  - if:
+      - condition: template
+        value_template: "{{ state_attr('media_player.mein_fire_tv', 'app_id') == 'com.amazon.tv.launcher' }}"
+    then:
+      - action: androidtv.adb_command
+        target:
+          entity_id: media_player.mein_fire_tv
+        data:
+          command: "monkey -p io.homeassistant.companion.android.minimal -c android.intent.category.LEANBACK_LAUNCHER 1"
+  - delay: "00:00:03"
+  - action: androidtv.adb_command
+    target:
+      entity_id: media_player.mein_fire_tv
+    data:
+      command: "am start -a android.intent.action.VIEW -d homeassistant://navigate/mein-tv-dashboard/start -p io.homeassistant.companion.android.minimal"
+mode: single

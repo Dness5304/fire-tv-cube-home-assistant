@@ -1,0 +1,105 @@
+# Skripte zum Starten der Apps. Einfügen in scripts.yaml, media_player.mein_fire_tv anpassen.
+tv_disney_plus:
+  alias: "TV: Disney+"
+  sequence:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        source: "Disney+"
+tv_netflix:
+  alias: "TV: Netflix"
+  sequence:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        source: "Netflix"
+tv_plex:
+  alias: "TV: Plex"
+  sequence:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        source: "Plex"
+tv_spotify:
+  alias: "TV: Spotify"
+  sequence:
+    - action: media_player.select_source
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        source: "Spotify"
+tv_amazon_music:
+  alias: "TV: Amazon Music"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n com.amazon.bueller.music/com.amazon.music.MainActivity"
+tv_freevee:
+  alias: "TV: Freevee"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n com.amazon.firebat/com.amazon.pyrocore.IgnitionActivity"
+tv_hbo_max:
+  alias: "TV: HBO Max"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n com.hbo.hbonow/com.wbd.beam.BeamActivity"
+tv_joyn:
+  alias: "TV: Joyn"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n de.prosiebensat1digital.seventv/.MainActivity"
+tv_rtl_plus:
+  alias: "TV: RTL+"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n de.cbc.tvnow.firetv/com.bedrockstreaming.shared.tv.activity.SplashActivity"
+tv_smarttube:
+  alias: "TV: SmartTube"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n org.smarttube.stable/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+tv_tunein:
+  alias: "TV: TuneIn"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n tunein.player/tunein.ui.leanback.ui.activities.TvHomeActivity"
+tv_waipu:
+  alias: "TV: waipu.tv"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n de.exaring.waipu.firetv.live/de.exaring.waipu.MainActivity"
+tv_youtube:
+  alias: "TV: YouTube"
+  sequence:
+    - action: androidtv.adb_command
+      target:
+        entity_id: media_player.mein_fire_tv
+      data:
+        command: "am start -n com.amazon.firetv.youtube/dev.cobalt.app.MainActivity"

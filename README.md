@@ -4,6 +4,16 @@ Wenn ich den Fernseher einschalte, öffnet sich auf dem Fire TV Cube von selbst 
 
 Stand: 24.12.2026, läuft bei mir. Alle Namen in den Beispielen sind neutral, du musst sie an deine Geräte anpassen.
 
+![Startseite](bilder/firetv-1-start.jpg)
+
+![Apps](bilder/firetv-2-apps.jpg)
+
+![Infos](bilder/firetv-3-infos.jpg)
+
+![Tonnen](bilder/firetv-4-tonnen.jpg)
+
+Die Werte auf den Bildern sind zum Teil erfunden oder ausgeblendet.
+
 ## Was du brauchst
 
 - Home Assistant

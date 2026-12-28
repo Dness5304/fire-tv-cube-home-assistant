@@ -2,7 +2,9 @@
 
 Wenn ich den Fernseher einschalte, öffnet sich auf dem Fire TV Cube von selbst mein Home-Assistant-Dashboard. Von dort starte ich auch die Streaming-Apps.
 
-Stand: 24.12.2026, läuft bei mir. Alle Namen in den Beispielen sind neutral, du musst sie an deine Geräte anpassen.
+Stand: 29.12.2026, läuft bei mir. Alle Namen in den Beispielen sind neutral, du musst sie an deine Geräte anpassen.
+
+Alle meine Projekte auf einen Blick: [PROJEKTE.md](https://github.com/Dness5304/ki-gehirn-nas/blob/main/PROJEKTE.md)
 
 ![Startseite](bilder/firetv-1-start.jpg)
 
